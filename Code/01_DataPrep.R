@@ -5,20 +5,16 @@
 # Libraries ----
 library(here)
 library(tidyverse)
-library(gmRi)
-library(matrixStats)
 library(patchwork)
-library(broom)
-library(rmarkdown)
-library(shiny)
 library(rnaturalearth)
 library(rnaturalearthhires)
 library(sf)
 
 sf_use_s2(FALSE)
 
-# Initial data cut off for tows
-cut<- 0.70 # Percent of tows to keep a species, 0.75 add cusk and lanternfish that are a problem
+# Species inclusion threshold: keep species caught in >= 5 tows in both seasons in at least this fraction of years
+# (0.75 would add cusk and lanternfish, which have problematic years)
+min_year_frac <- 0.70
 
 # Load and preliminary cleaning of raw data ----
 survdat <- readRDS(here::here("Data/survdat_lw.rds"))$survdat |>
@@ -26,19 +22,6 @@ survdat <- readRDS(here::here("Data/survdat_lw.rds"))$survdat |>
 
 # Some clean up
 trawldat <- janitor::clean_names(survdat)
-
-# Keep tows only within EPUs
-# epus <- bind_rows(
-#     st_read(here::here("Data/individual_epus/GOM.geojson"), quiet = TRUE),
-#     st_read(here::here("Data/individual_epus/GB.geojson"), quiet = TRUE),
-#     st_read(here::here("Data/individual_epus/MAB.geojson"), quiet = TRUE)
-# )
-
-# trawldat <- st_as_sf(trawldat, coords = c("lon", "lat"), crs = 4326, remove = FALSE)
-# trawldat <- st_join(trawldat, epus, join = st_within)
-# trawldat <- st_drop_geometry(trawldat)
-# trawldat <- dplyr::filter(trawldat, !is.na(EPU))    
-
 
 # Add in species common name
 spp_classes <- readr::read_csv(here::here("Data/sppclass.csv"),
@@ -100,7 +83,8 @@ trawldat <- dplyr::filter(trawldat, year >= 1970)
 
 # Remove problem years
 trawldat<- trawldat |>
-    filter(!year %in% c(2017, 2020))
+    filter(!year %in% c(2017, 2020)) |>
+    filter(!(year == 2023 & season == "Spring")) # 2023 spring survey had coverage issues
 
 # Getting distinct biomass values at the species level
 dat_clean <- trawldat |>
@@ -110,8 +94,8 @@ dat_clean <- trawldat |>
     ungroup()
 
 # Species filtering ----
-# Keep only species observed in >= 5 tows per season, in both seasons, for >= cut years
-cut <- (max(dat_clean$year) - min(dat_clean$year)) - floor((1 - cut) * (max(dat_clean$year) - min(dat_clean$year)))
+# Keep only species observed in >= 5 tows per season, in both seasons, for >= min_years years
+min_years <- (max(dat_clean$year) - min(dat_clean$year)) - floor((1 - min_year_frac) * (max(dat_clean$year) - min(dat_clean$year)))
 
 tow_seas_spp <- dat_clean |>
     filter(total_biomass_kg > 0) |>
@@ -123,32 +107,17 @@ tow_seas_spp <- dat_clean |>
     filter(seasons == 2) |>
     group_by(svspp, comname) |>
     summarise(years = n_distinct(year)) |>
-    filter(years >= cut)
+    filter(years >= min_years)
 
 # Summaries and saving prepped data ----
 dat_out <- dat_clean |>
-    filter(comname %in% tow_seas_spp$comname) # This was keeping cusk and lanternfish with problematic years
-unique(dat_out$comname)
+    filter(comname %in% tow_seas_spp$comname)
 
 # Filter out crabs/lobster
 spp_out<- c("atlantic rock crab", "jonah crab", "american lobster", "sea scallop")
 dat_out<- dat_out |>
     filter(!comname %in% spp_out)
 unique(dat_out$comname)
-# dat_out <- dat_out |>
-#     semi_join(tow_spp, by = c("svspp", "comname", "year", "season")) |>
-#     filter(comname %in% tow_seas_spp$comname)
-
-# Quick time series by season/species of total catch
-ts_dat <- dat_out |>
-    group_by(comname, year, season) |>
-    summarize("total" = sum(total_biomass_kg))
-
-ggplot() +
-    geom_point(data = ts_dat, aes(x = year, y = total, color = season)) +
-    geom_line(data = ts_dat, aes(x = year, y = total, color = season)) +
-    facet_wrap(~comname, scales = "free_y") +
-    theme_bw()
 
 saveRDS(dat_out, here::here("Data/dat_clean.rds"))
 
@@ -166,7 +135,7 @@ delta_year_day <- year_day |>
 
 saveRDS(delta_year_day, here::here("Data/trawl_yearday_diff.rds"))
 
-# Quick sample map of the data and timeseries of median trawl day by season
+# Figure 1: sample map, median trawl day, and median bottom temperature by season ----
 dat <- readRDS(here::here("Data/dat_clean.rds"))
 
 delta_year_day <- readRDS(here::here("Data/trawl_yearday_diff.rds"))
@@ -191,6 +160,14 @@ atlantic_provinces <- canada_provinces %>%
         "Newfoundland and Labrador", "Quebec", "Ontario"
     ))
 
+# Read each EPU as a separate sf object, then combine for plotting  and label extraction
+
+epus<- bind_rows(
+    st_read(here::here("Data/individual_epus/GOM.geojson"), quiet = TRUE),
+    st_read(here::here("Data/individual_epus/GB.geojson"), quiet = TRUE),
+    st_read(here::here("Data/individual_epus/MAB.geojson"), quiet = TRUE)
+)
+
 epu_label_df<- epus |>
     st_centroid() |>
     st_coordinates() |>
@@ -199,13 +176,10 @@ epu_label_df<- epus |>
     select(EPU, X, Y)
 
 # --- Extract shared boundary lines between EPU pairs ---
-gom <- epus |> filter(EPU == "GOM")
-gb  <- epus |> filter(EPU == "GB")
 mab <- epus |> filter(EPU == "MAB")
 
-# Get the full boundary of each EPU as a linestring
+# Get the full MAB boundary as a linestring
 boundary_mab <- st_boundary(mab) |> st_cast("LINESTRING")
-boundary_gb  <- st_boundary(gb)  |> st_cast("LINESTRING")
 
 # Crop MAB boundary:
 bbox_mab_crop <- st_bbox(c(
@@ -214,10 +188,6 @@ bbox_mab_crop <- st_bbox(c(
 ), crs = 4326) |> st_as_sfc()
 
 line_mab_crop <- st_intersection(boundary_mab, bbox_mab_crop)
-
-# Quick check
-plot(st_geometry(mab), main = "MAB crop check")
-plot(line_mab_crop, col = "red", add = TRUE, lwd = 2)
 
 # --- Helper: connect endpoints with a straight line ---
 endpoints_to_line <- function(line_sf, connect = c("north_south", "east_west")) {
@@ -242,32 +212,14 @@ endpoints_to_line <- function(line_sf, connect = c("north_south", "east_west")) 
 
 line_mab_straight <- endpoints_to_line(line_mab_crop, connect = "north_south")
 
-# Quick check
-plot(st_geometry(mab), main = "MAB straight line check")
-plot(line_mab_straight, col = "red", add = TRUE, lwd = 2)
-
-# Crop GB boundary
-# running roughly parallel from ~71W to ~66W
-bbox_gb_crop <- st_bbox(c(
-  xmin = -70, xmax = -66,
-  ymin = 41.25,  ymax = 43
-), crs = 4326) |> st_as_sfc()
-
-line_gb_crop <- st_intersection(boundary_gb, bbox_gb_crop)
-
-line_gb_straight  <- endpoints_to_line(line_gb_crop,  connect = "east_west")
-
+# GB/GOM divider drawn by hand (the cropped EPU boundary is too jagged to use directly)
 line_gb_straight <- st_sfc(
   st_linestring(matrix(c(
-    -70.0, 41.67,   # western anchor, keep as is
-    -66.0, 42.4    # eastern end, lifted to 42.25
+    -70.0, 41.67,   # western anchor
+    -66.0, 42.4     # eastern end
   ), ncol = 2, byrow = TRUE)),
   crs = 4326
 )
-
-# Quick check
-plot(st_geometry(gb), main = "GB straight line check")
-plot(line_gb_straight, col = "red", add = TRUE, lwd = 2)
 
 # --- Combine for plotting ---
 dividers <- bind_rows(
@@ -283,25 +235,26 @@ dat_sf <- dat |>
 map <- ggplot() +
     geom_sf(data = dat_sf, aes(color = season), pch = 21, size = 0.5, alpha = 0.25) +
     geom_sf(data = dividers, color = "black", linewidth = 1) +
-    geom_sf(data = northeast_states, fill = "grey90", color = "black", size = 0.3) +
-    geom_sf(data = atlantic_provinces, fill = "grey85", color = "black", size = 0.3) +
+    geom_sf(data = northeast_states, fill = "grey90", color = "black", linewidth = 0.3) +
+    geom_sf(data = atlantic_provinces, fill = "grey85", color = "black", linewidth = 0.3) +
     geom_text(data = epu_label_df, aes(x = X+0.1, y = Y, label = EPU), size = 6, fontface = "bold") +
     coord_sf(xlim = c(-76, -65), ylim = c(35, 44.575)) +
-    scale_color_manual(name = "Season", values = c("#d95f02", "#1b9e77")) +
-    xlab("Latitude") +  
-    ylab("Longitude") +
+    scale_x_continuous(breaks = c(-74, -70, -66)) +
+    scale_color_manual(name = "Season", values = c("#00608a", "#ea4f12")) +
+    labs(x = "Longitude", y = "Latitude") +
     theme_bw(base_size = 18) +
     theme(legend.position = "none") +
     facet_wrap(~season, ncol = 2)
 
 ts <- ggplot(delta_year_day, aes(x = year)) +
-    geom_line(aes(y = Spring, color = "Spring"), size = 1) +
+    geom_line(aes(y = Spring, color = "Spring"), linewidth = 1) +
     geom_point(aes(y = Spring, color = "Spring"), size = 2) +
-    geom_line(aes(y = Fall, color = "Fall"), size = 1) +
+    geom_line(aes(y = Fall, color = "Fall"), linewidth = 1) +
     geom_point(aes(y = Fall, color = "Fall"), size = 2) +
-    scale_color_manual(name = "Season", values = c("Spring" = "#1b9e77", "Fall" = "#d95f02")) +
-    labs(y = "Median\nTrawl Day of Year") +
-    theme_bw(base_size = 18)
+    scale_color_manual(name = "Season", values = c("Spring" = "#ea4f12", "Fall" = "#00608a")) +
+    labs(y = "Median\nTrawl Day of Year", x = "") +
+    theme_bw(base_size = 18) +
+    theme(legend.position = "none")
 
 bottemp_ts <- trawldat |>
     distinct(id, year, season, bottemp) |>
@@ -310,80 +263,43 @@ bottemp_ts <- trawldat |>
     summarize(median_bottemp = median(bottemp, na.rm = TRUE), .groups = "drop")
 
 ts_temp <- ggplot(bottemp_ts, aes(x = year, y = median_bottemp, color = season)) +
-    geom_line(size = 1) +
+    geom_line(linewidth = 1) +
     geom_point(size = 2) +
-    scale_color_manual(name = "Season", values = c("Spring" = "#1b9e77", "Fall" = "#d95f02")) +
-    labs(y = "Median\nBottom Temp. (°C)", x = "") +
-    theme_bw(base_size = 18)
+    scale_color_manual(name = "Season", values = c("Spring" = "#ea4f12", "Fall" = "#00608a")) +
+    labs(y = "Median\nBottom Temp. (°C)", x = "Year") +
+    theme_bw(base_size = 18) + 
+    # Place legend at the bottom and adjust spacing
+    theme(legend.position = "bottom", legend.box = "horizontal", legend.spacing.x = unit(0.5, "cm")) 
 
 samp_map_out <- map / ts / ts_temp + plot_layout(ncol = 1, heights = c(2, 1, 1))
 samp_map_out
-ggsave(here::here("Figures/SurveyMap_TrawlDayTimeseries.png"), samp_map_out, width = 11, height = 10, units = "in", dpi = 300)
+ggsave(here::here("Figures/Fig1_SurveyMap_TrawlDayTimeseries.png"), samp_map_out, width = 11, height = 10, units = "in", dpi = 300)
+
+# Poster version (48 x 36 in poster) ----
+# Saved at its printed size, so text prints at true point size. Maps across the top (largest element),
+# the two time series side by side underneath.
+dir.create(here::here("Figures/Poster"), showWarnings = FALSE)
+poster_map <- map
+poster_ts <- ts +
+    scale_x_continuous(breaks = c(1970, 1990, 2010)) +
+    scale_y_continuous(breaks = c(100, 200, 300)) +
+    labs(title = "Median survey day", y = "Day of year", x = "Year") +
+    theme(legend.position = "none")
+poster_temp <- ts_temp +
+    scale_x_continuous(breaks = c(1970, 1990, 2010)) +
+    labs(title = "Median bottom temperature", y = "°C", x = "Year") +
+    theme(legend.position = "right")
+poster_map <- poster_map + theme(legend.position = "none")
+# Shared text sizes only (no legend settings here, so each panel keeps its own legend choice above)
+poster_fig1 <- (poster_map / (poster_ts | poster_temp)) +
+    plot_layout(heights = c(2.3, 1)) &
+    theme(
+        text = element_text(size = 22),
+        axis.text = element_text(size = 18),
+        strip.text = element_text(size = 20),
+        plot.title = element_text(size = 20, face = "bold")
+    )
+ggsave(here::here("Figures/Poster/Fig1_SurveyMap_poster.png"), poster_fig1, width = 10.5, height = 7.5, units = "in", dpi = 300)
 
 
-# Alternative mapping
-library(sf)
-library(tidyverse)
-library(rnaturalearth)
-library(rnaturalearthhires)
 
-# --- Extract and crop EPU boundary segments ---
-
-# Get the full boundary of each EPU as a linestring
-boundary_mab <- st_boundary(mab) |> st_cast("LINESTRING")
-boundary_gb  <- st_boundary(gb)  |> st_cast("LINESTRING")
-
-# Crop MAB boundary: keep only the segment starting at ~71W running 
-# south and east to ~69W (the northern/northeastern edge)
-bbox_mab_crop <- st_bbox(c(
-  xmin = -71.5, xmax = -69.0,
-  ymin = 40.25,  ymax = 41.5
-), crs = 4326) |> st_as_sfc()
-
-line_mab_crop <- st_intersection(boundary_mab, bbox_mab_crop)
-
-# Quick check
-plot(st_geometry(mab), main = "MAB crop check")
-plot(line_mab_crop, col = "red", add = TRUE, lwd = 2)
-
-# Crop GB boundary: keep only the southern high-latitude edge
-# running roughly parallel from ~71W to ~66W
-bbox_gb_crop <- st_bbox(c(
-  xmin = -71.5, xmax = -66.75,
-  ymin = 41.25,  ymax = 43
-), crs = 4326) |> st_as_sfc()
-
-line_gb_crop <- st_intersection(boundary_gb, bbox_gb_crop)
-
-plot(st_geometry(gb), main = "GB crop check")
-plot(line_gb_crop, col = "red", add = TRUE, lwd = 2)
-
-# --- Combine for plotting ---
-dividers <- bind_rows(
-  st_sf(region = "MAB boundary", geometry = st_geometry(line_mab_crop)),
-  st_sf(region = "GB boundary",  geometry = st_geometry(line_gb_crop))
-)
-
-
-# --- EPU label positions (adjust X/Y after inspecting map) ---
-epu_labels <- tibble(
-  EPU = c("Gulf of Maine", "Georges Bank", "Mid-Atlantic Bight"),
-  X   = c(-68.5, -67.0, -73.5),
-  Y   = c(43.2,  40.8,  38.5)
-)
-
-# --- Map ---
-map <- ggplot() +
-  geom_sf(data = dat_sf, aes(color = season), pch = 21, size = 0.5, alpha = 0.25) +
-  geom_sf(data = northeast_states,   fill = "grey90", color = "black", linewidth = 0.3) +
-  geom_sf(data = atlantic_provinces, fill = "grey85", color = "black", linewidth = 0.3) +
-  geom_sf(data = dividers, color = "black", linewidth = 1) +
-  geom_text(data = epu_labels, aes(x = X, y = Y, label = EPU),
-            size = 4, fontface = "bold", color = "grey30") +
-  coord_sf(xlim = c(-76, -65), ylim = c(35, 44.575)) +
-  scale_color_manual(name = "Season", values = c("#d95f02", "#1b9e77")) +
-  theme_bw(base_size = 18) +
-  theme(legend.position = "none") +
-  facet_wrap(~season, ncol = 2)
-
-map

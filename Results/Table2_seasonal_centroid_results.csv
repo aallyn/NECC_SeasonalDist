@@ -1,0 +1,43 @@
+Feeding Guild,Species,Scientific name,Fall mean (LCI - UCI),Spring mean (LCI - UCI),Fall - Spring Difference (LCI - UCI),Shift Pattern,Mechanism
+Benthivore,American plaice,Hippoglossoides platessoides,0.01 (-0.02 - 0.04),0.02 (-0.01 - 0.05),-0.00 (-0.04 - 0.04),Stable,Neither moving
+Benthivore,Atlantic hagfish,Myxine glutinosa,-0.12 (-0.31 - 0.08),0.58 (0.38 - 0.78),-0.70 (-0.98 - -0.42),Converging,Spring moving only
+Benthivore,Black sea bass,Centropristis striata,0.50 (0.34 - 0.66),0.51 (0.35 - 0.68),-0.01 (-0.25 - 0.22),Marching,Both moving
+Benthivore,Fawn cusk-eel,Lepophidium profundorum,-0.08 (-0.16 - -0.01),0.00 (-0.07 - 0.08),-0.09 (-0.19 - 0.02),Unclear,Fall moving only
+Benthivore,Fourbeard rockling,Enchelyopus cimbrius,0.08 (0.00 - 0.15),0.16 (0.08 - 0.24),-0.08 (-0.19 - 0.03),Marching,Both moving
+Benthivore,Gulf stream flounder,Citharichthys arctifrons,-0.05 (-0.13 - 0.02),-0.02 (-0.10 - 0.06),-0.04 (-0.14 - 0.07),Stable,Neither moving
+Benthivore,Haddock,Melanogrammus aeglefinus,-0.04 (-0.08 - 0.00),0.01 (-0.04 - 0.05),-0.05 (-0.10 - 0.01),Stable,Neither moving
+Benthivore,Little skate,Leucoraja erinacea,-0.05 (-0.09 - -0.02),-0.05 (-0.09 - -0.01),-0.00 (-0.05 - 0.05),Marching,Both moving
+Benthivore,Longhorn sculpin,Myoxocephalus octodecemspinosus,0.13 (0.09 - 0.16),0.11 (0.08 - 0.15),0.01 (-0.04 - 0.06),Marching,Both moving
+Benthivore,Northern searobin,Prionotus carolinus,0.20 (0.07 - 0.33),0.06 (-0.07 - 0.20),0.14 (-0.06 - 0.33),Unclear,Fall moving only
+Benthivore,Ocean pout,Macrozoarces americanus,0.03 (-0.03 - 0.09),0.15 (0.09 - 0.21),-0.12 (-0.20 - -0.04),Converging,Spring moving only
+Benthivore,Scup,Stenotomus chrysops,0.02 (-0.18 - 0.22),0.42 (0.21 - 0.63),-0.40 (-0.69 - -0.11),Converging,Spring moving only
+Benthivore,Smooth skate,Malacoraja senta,0.10 (0.05 - 0.15),0.09 (0.04 - 0.14),0.01 (-0.06 - 0.08),Marching,Both moving
+Benthivore,Windowpane flounder,Scophthalmus aquosus,-0.02 (-0.06 - 0.03),0.03 (-0.01 - 0.08),-0.05 (-0.12 - 0.02),Stable,Neither moving
+Benthivore,Winter flounder,Pseudopleuronectes americanus,0.07 (0.02 - 0.11),0.12 (0.07 - 0.17),-0.05 (-0.12 - 0.02),Marching,Both moving
+Benthivore,Witch flounder,Glyptocephalus cynoglossus,0.03 (-0.03 - 0.09),-0.09 (-0.15 - -0.02),0.12 (0.03 - 0.21),Diverging,Spring moving only
+Benthivore,Yellowtail flounder,Limanda ferruginea,0.20 (0.15 - 0.26),0.29 (0.23 - 0.34),-0.08 (-0.16 - -0.01),Converging,Both moving
+Piscivore,Acadian redfish,Sebastes fasciatus,0.00 (-0.04 - 0.04),0.02 (-0.02 - 0.06),-0.02 (-0.08 - 0.04),Stable,Neither moving
+Piscivore,Atlantic cod,Gadus morhua,0.02 (-0.02 - 0.05),0.12 (0.09 - 0.16),-0.10 (-0.15 - -0.06),Converging,Spring moving only
+Piscivore,Cusk,Brosme brosme,-0.03 (-0.07 - 0.02),-0.12 (-0.17 - -0.08),0.10 (0.03 - 0.16),Diverging,Spring moving only
+Piscivore,Fourspot flounder,Paralichthys oblongus,0.01 (-0.03 - 0.04),0.01 (-0.02 - 0.05),-0.01 (-0.06 - 0.04),Stable,Neither moving
+Piscivore,Goosefish,Lophius americanus,0.06 (-0.03 - 0.15),0.16 (0.07 - 0.25),-0.10 (-0.23 - 0.03),Unclear,Spring moving only
+Piscivore,Longfin squid,Loligo pealeii,0.03 (-0.05 - 0.12),-0.06 (-0.15 - 0.03),0.09 (-0.03 - 0.21),Stable,Neither moving
+Piscivore,Northern shortfin squid,Illex illecebrosus,-0.49 (-0.67 - -0.32),0.09 (-0.09 - 0.27),-0.58 (-0.83 - -0.33),Converging,Fall moving only
+Piscivore,Offshore hake,Merluccius albidus,-0.29 (-0.45 - -0.14),-0.27 (-0.42 - -0.11),-0.03 (-0.24 - 0.19),Marching,Both moving
+Piscivore,Pollock,Pollachius virens,0.03 (-0.01 - 0.08),0.09 (0.04 - 0.14),-0.06 (-0.13 - 0.01),Unclear,Spring moving only
+Piscivore,Red hake,Urophycis chuss,0.18 (0.12 - 0.25),0.30 (0.23 - 0.37),-0.12 (-0.21 - -0.02),Converging,Both moving
+Piscivore,Sea raven,Hemitripterus americanus,0.05 (0.00 - 0.09),0.10 (0.05 - 0.14),-0.05 (-0.11 - 0.01),Marching,Both moving
+Piscivore,Silver hake,Merluccius bilinearis,0.18 (0.10 - 0.26),0.43 (0.34 - 0.51),-0.25 (-0.36 - -0.12),Converging,Both moving
+Piscivore,Spiny dogfish,Squalus acanthias,0.06 (-0.07 - 0.19),-0.18 (-0.32 - -0.05),0.24 (0.05 - 0.43),Diverging,Spring moving only
+Piscivore,Spotted hake,Urophycis regia,0.32 (0.21 - 0.43),0.18 (0.07 - 0.29),0.14 (-0.01 - 0.30),Marching,Both moving
+Piscivore,Summer flounder,Paralichthys dentatus,0.20 (0.11 - 0.29),0.16 (0.08 - 0.25),0.03 (-0.09 - 0.16),Marching,Both moving
+Piscivore,Thorny skate,Amblyraja radiata,0.00 (-0.04 - 0.05),0.02 (-0.03 - 0.06),-0.01 (-0.08 - 0.05),Stable,Neither moving
+Piscivore,White hake,Urophycis tenuis,0.05 (0.02 - 0.08),0.10 (0.07 - 0.13),-0.06 (-0.10 - -0.01),Converging,Both moving
+Piscivore,Winter skate,Leucoraja ocellata,0.01 (-0.02 - 0.03),-0.11 (-0.14 - -0.09),0.12 (0.09 - 0.16),Diverging,Spring moving only
+Planktivore,Alewife,Alosa pseudoharengus,0.09 (-0.01 - 0.18),0.44 (0.34 - 0.54),-0.35 (-0.49 - -0.22),Converging,Spring moving only
+Planktivore,American shad,Alosa sapidissima,0.13 (-0.02 - 0.27),0.38 (0.24 - 0.54),-0.26 (-0.47 - -0.05),Converging,Spring moving only
+Planktivore,Atlantic herring,Clupea harengus,-0.03 (-0.15 - 0.09),0.01 (-0.11 - 0.14),-0.05 (-0.22 - 0.12),Stable,Neither moving
+Planktivore,Atlantic mackerel,Scomber scombrus,0.16 (0.03 - 0.28),0.29 (0.16 - 0.42),-0.13 (-0.31 - 0.05),Marching,Both moving
+Planktivore,Blackbelly rosefish,Helicolenus dactylopterus,0.58 (0.41 - 0.74),0.65 (0.48 - 0.82),-0.07 (-0.30 - 0.16),Marching,Both moving
+Planktivore,Butterfish,Peprilus triacanthus,0.04 (-0.13 - 0.20),0.16 (-0.01 - 0.34),-0.13 (-0.37 - 0.11),Stable,Neither moving
+Planktivore,Lanternfish (unclassified),Myctophidae,-0.14 (-0.42 - 0.14),-0.10 (-0.38 - 0.19),-0.05 (-0.45 - 0.35),Stable,Neither moving

@@ -1,0 +1,207 @@
+season,year,n_tows,var,value
+Fall,1970,248,Mean latitude (°N),40.639784939516126
+Fall,1970,248,"Mean longitude (°, negative = west)",-70.3342069516129
+Fall,1971,259,Mean latitude (°N),40.6908623011583
+Fall,1971,259,"Mean longitude (°, negative = west)",-70.2290218996139
+Fall,1972,248,Mean latitude (°N),40.74831989516129
+Fall,1972,248,"Mean longitude (°, negative = west)",-70.14663974193549
+Fall,1973,243,Mean latitude (°N),40.68957473662552
+Fall,1973,243,"Mean longitude (°, negative = west)",-70.22620025514404
+Fall,1974,243,Mean latitude (°N),40.760356596707815
+Fall,1974,243,"Mean longitude (°, negative = west)",-70.13045265020575
+Fall,1975,260,Mean latitude (°N),40.7554487
+Fall,1975,260,"Mean longitude (°, negative = west)",-70.20410258846154
+Fall,1976,251,Mean latitude (°N),40.59256308366534
+Fall,1976,251,"Mean longitude (°, negative = west)",-70.43957502390438
+Fall,1977,295,Mean latitude (°N),40.832203386440675
+Fall,1977,295,"Mean longitude (°, negative = west)",-70.10146891525423
+Fall,1978,415,Mean latitude (°N),41.2748996
+Fall,1978,415,"Mean longitude (°, negative = west)",-69.5105622746988
+Fall,1979,416,Mean latitude (°N),41.29619390384615
+Fall,1979,416,"Mean longitude (°, negative = west)",-69.59302886778846
+Fall,1980,252,Mean latitude (°N),40.8608465515873
+Fall,1980,252,"Mean longitude (°, negative = west)",-69.78154762698412
+Fall,1981,235,Mean latitude (°N),40.75843972340425
+Fall,1981,235,"Mean longitude (°, negative = west)",-70.1062411319149
+Fall,1982,232,Mean latitude (°N),40.74015802155172
+Fall,1982,232,"Mean longitude (°, negative = west)",-70.1559626637931
+Fall,1983,228,Mean latitude (°N),40.67836255701754
+Fall,1983,228,"Mean longitude (°, negative = west)",-70.26973683333333
+Fall,1984,230,Mean latitude (°N),40.76000002173913
+Fall,1984,230,"Mean longitude (°, negative = west)",-70.10195652608695
+Fall,1985,228,Mean latitude (°N),40.703654960526315
+Fall,1985,228,"Mean longitude (°, negative = west)",-70.21505849122806
+Fall,1986,231,Mean latitude (°N),40.76378064069264
+Fall,1986,231,"Mean longitude (°, negative = west)",-70.13795093073593
+Fall,1987,219,Mean latitude (°N),40.8533485479452
+Fall,1987,219,"Mean longitude (°, negative = west)",-70.05213091780821
+Fall,1988,205,Mean latitude (°N),40.806341439024386
+Fall,1988,205,"Mean longitude (°, negative = west)",-70.2706504
+Fall,1989,215,Mean latitude (°N),40.856899237209305
+Fall,1989,215,"Mean longitude (°, negative = west)",-70.08294578139535
+Fall,1990,225,Mean latitude (°N),40.881777755555554
+Fall,1990,225,"Mean longitude (°, negative = west)",-70.02437035555556
+Fall,1991,219,Mean latitude (°N),40.855098940639266
+Fall,1991,219,"Mean longitude (°, negative = west)",-70.13850830593607
+Fall,1992,215,Mean latitude (°N),40.86705425116279
+Fall,1992,215,"Mean longitude (°, negative = west)",-70.12581393953488
+Fall,1993,216,Mean latitude (°N),40.872916662037035
+Fall,1993,216,"Mean longitude (°, negative = west)",-70.10123454166667
+Fall,1994,222,Mean latitude (°N),40.852027054054055
+Fall,1994,222,"Mean longitude (°, negative = west)",-70.10052548198198
+Fall,1995,222,Mean latitude (°N),40.912912905405406
+Fall,1995,222,"Mean longitude (°, negative = west)",-70.09211712162161
+Fall,1996,219,Mean latitude (°N),40.877168931506844
+Fall,1996,219,"Mean longitude (°, negative = west)",-70.10753425114156
+Fall,1997,221,Mean latitude (°N),40.88031675565611
+Fall,1997,221,"Mean longitude (°, negative = west)",-70.07888387330317
+Fall,1998,235,Mean latitude (°N),41.01886523404255
+Fall,1998,235,"Mean longitude (°, negative = west)",-70.04567373191489
+Fall,1999,236,Mean latitude (°N),41.02533969067797
+Fall,1999,236,"Mean longitude (°, negative = west)",-70.0417316440678
+Fall,2000,219,Mean latitude (°N),40.85171310958904
+Fall,2000,219,"Mean longitude (°, negative = west)",-70.14856389497717
+Fall,2001,220,Mean latitude (°N),40.89699973636363
+Fall,2001,220,"Mean longitude (°, negative = west)",-70.09355900909091
+Fall,2002,216,Mean latitude (°N),40.84360956481481
+Fall,2002,216,"Mean longitude (°, negative = west)",-70.07317666203704
+Fall,2003,218,Mean latitude (°N),40.87340594036697
+Fall,2003,218,"Mean longitude (°, negative = west)",-70.04037002293578
+Fall,2004,218,Mean latitude (°N),40.80714050458715
+Fall,2004,218,"Mean longitude (°, negative = west)",-70.10635052293577
+Fall,2005,217,Mean latitude (°N),40.877888921658986
+Fall,2005,217,"Mean longitude (°, negative = west)",-70.08867389400922
+Fall,2006,245,Mean latitude (°N),40.91694586938775
+Fall,2006,245,"Mean longitude (°, negative = west)",-69.97958330204081
+Fall,2007,232,Mean latitude (°N),40.887072478448275
+Fall,2007,232,"Mean longitude (°, negative = west)",-69.9125056163793
+Fall,2008,232,Mean latitude (°N),40.928189193965515
+Fall,2008,232,"Mean longitude (°, negative = west)",-69.91078202155173
+Fall,2009,259,Mean latitude (°N),40.58779808108108
+Fall,2009,259,"Mean longitude (°, negative = west)",-70.34822061389961
+Fall,2010,261,Mean latitude (°N),40.50891860536398
+Fall,2010,261,"Mean longitude (°, negative = west)",-70.44594529885057
+Fall,2011,241,Mean latitude (°N),40.44410529875518
+Fall,2011,241,"Mean longitude (°, negative = west)",-70.50931241493775
+Fall,2012,274,Mean latitude (°N),40.670427919708025
+Fall,2012,274,"Mean longitude (°, negative = west)",-70.2790057810219
+Fall,2013,274,Mean latitude (°N),40.65207871167883
+Fall,2013,274,"Mean longitude (°, negative = west)",-70.25255762773722
+Fall,2014,271,Mean latitude (°N),40.609242896678964
+Fall,2014,271,"Mean longitude (°, negative = west)",-70.26856513284133
+Fall,2015,280,Mean latitude (°N),40.77544302857143
+Fall,2015,280,"Mean longitude (°, negative = west)",-70.12728313928571
+Fall,2016,285,Mean latitude (°N),40.759068842105265
+Fall,2016,285,"Mean longitude (°, negative = west)",-70.15989214736842
+Fall,2018,231,Mean latitude (°N),40.31662497402597
+Fall,2018,231,"Mean longitude (°, negative = west)",-70.64365852813853
+Fall,2019,263,Mean latitude (°N),40.62399666539924
+Fall,2019,263,"Mean longitude (°, negative = west)",-70.3147045095057
+Fall,2021,270,Mean latitude (°N),40.66553887777778
+Fall,2021,270,"Mean longitude (°, negative = west)",-70.21842345925926
+Fall,2022,225,Mean latitude (°N),40.415380737777774
+Fall,2022,225,"Mean longitude (°, negative = west)",-70.51161185777778
+Fall,2023,251,Mean latitude (°N),40.5313180438247
+Fall,2023,251,"Mean longitude (°, negative = west)",-70.4415623944223
+Spring,1970,250,Mean latitude (°N),40.638266676
+Spring,1970,250,"Mean longitude (°, negative = west)",-70.300333352
+Spring,1971,253,Mean latitude (°N),40.741501984189725
+Spring,1971,253,"Mean longitude (°, negative = west)",-70.17667983003952
+Spring,1972,255,Mean latitude (°N),40.70686270980392
+Spring,1972,255,"Mean longitude (°, negative = west)",-70.15385622745099
+Spring,1973,269,Mean latitude (°N),40.61499381040892
+Spring,1973,269,"Mean longitude (°, negative = west)",-70.44368029739776
+Spring,1974,211,Mean latitude (°N),40.89834122274881
+Spring,1974,211,"Mean longitude (°, negative = west)",-69.95774089573459
+Spring,1975,222,Mean latitude (°N),40.981081090090086
+Spring,1975,222,"Mean longitude (°, negative = west)",-69.95570571621622
+Spring,1976,259,Mean latitude (°N),40.6579793976834
+Spring,1976,259,"Mean longitude (°, negative = west)",-70.3924066988417
+Spring,1977,262,Mean latitude (°N),40.75502546183206
+Spring,1977,262,"Mean longitude (°, negative = west)",-70.27881681679389
+Spring,1978,267,Mean latitude (°N),40.86348312734082
+Spring,1978,267,"Mean longitude (°, negative = west)",-70.05817731835205
+Spring,1979,329,Mean latitude (°N),41.01550153191489
+Spring,1979,329,"Mean longitude (°, negative = west)",-69.73515706382979
+Spring,1980,287,Mean latitude (°N),40.68792099651568
+Spring,1980,287,"Mean longitude (°, negative = west)",-70.31004647038327
+Spring,1981,225,Mean latitude (°N),40.690666693333334
+Spring,1981,225,"Mean longitude (°, negative = west)",-70.22474076888889
+Spring,1982,238,Mean latitude (°N),40.72044815966387
+Spring,1982,238,"Mean longitude (°, negative = west)",-70.17093836554622
+Spring,1983,234,Mean latitude (°N),40.73660967521367
+Spring,1983,234,"Mean longitude (°, negative = west)",-70.17407406837607
+Spring,1984,233,Mean latitude (°N),40.6859084248927
+Spring,1984,233,"Mean longitude (°, negative = west)",-70.21452074248927
+Spring,1985,225,Mean latitude (°N),40.70096296444444
+Spring,1985,225,"Mean longitude (°, negative = west)",-70.18533333333333
+Spring,1986,236,Mean latitude (°N),40.71165255508475
+Spring,1986,236,"Mean longitude (°, negative = west)",-70.16807912288135
+Spring,1987,233,Mean latitude (°N),40.68991417596566
+Spring,1987,233,"Mean longitude (°, negative = west)",-70.20121604291845
+Spring,1988,222,Mean latitude (°N),40.886936932432434
+Spring,1988,222,"Mean longitude (°, negative = west)",-70.16298797297297
+Spring,1989,214,Mean latitude (°N),40.87367600934579
+Spring,1989,214,"Mean longitude (°, negative = west)",-70.12110592056075
+Spring,1990,217,Mean latitude (°N),40.87795697695852
+Spring,1990,217,"Mean longitude (°, negative = west)",-70.0606759032258
+Spring,1991,218,Mean latitude (°N),40.80489299541284
+Spring,1991,218,"Mean longitude (°, negative = west)",-70.09694189449542
+Spring,1992,210,Mean latitude (°N),40.839365095238094
+Spring,1992,210,"Mean longitude (°, negative = west)",-70.16698411904761
+Spring,1993,215,Mean latitude (°N),40.81821704651163
+Spring,1993,215,"Mean longitude (°, negative = west)",-70.10868215348837
+Spring,1994,219,Mean latitude (°N),40.81232876712329
+Spring,1994,219,"Mean longitude (°, negative = west)",-70.09079148401827
+Spring,1995,217,Mean latitude (°N),40.89631336866359
+Spring,1995,217,"Mean longitude (°, negative = west)",-70.07788020276497
+Spring,1996,225,Mean latitude (°N),40.58503704
+Spring,1996,225,"Mean longitude (°, negative = west)",-70.42777778222222
+Spring,1997,219,Mean latitude (°N),40.86324202739726
+Spring,1997,219,"Mean longitude (°, negative = west)",-70.06567732876712
+Spring,1998,246,Mean latitude (°N),41.07140921951219
+Spring,1998,246,"Mean longitude (°, negative = west)",-70.00413278455285
+Spring,1999,218,Mean latitude (°N),40.809749215596334
+Spring,1999,218,"Mean longitude (°, negative = west)",-70.15754661926606
+Spring,2000,220,Mean latitude (°N),40.862468945454545
+Spring,2000,220,"Mean longitude (°, negative = west)",-70.09919848636363
+Spring,2001,220,Mean latitude (°N),40.84762969090909
+Spring,2001,220,"Mean longitude (°, negative = west)",-70.09699764545454
+Spring,2002,222,Mean latitude (°N),40.87195042792793
+Spring,2002,222,"Mean longitude (°, negative = west)",-70.13605028378379
+Spring,2003,211,Mean latitude (°N),40.865327654028434
+Spring,2003,211,"Mean longitude (°, negative = west)",-70.04685675829384
+Spring,2004,219,Mean latitude (°N),40.851628173515984
+Spring,2004,219,"Mean longitude (°, negative = west)",-70.1537646849315
+Spring,2005,218,Mean latitude (°N),40.815729151376146
+Spring,2005,218,"Mean longitude (°, negative = west)",-70.15455732110091
+Spring,2006,227,Mean latitude (°N),40.90203846696035
+Spring,2006,227,"Mean longitude (°, negative = west)",-70.06663050220264
+Spring,2007,244,Mean latitude (°N),40.67455159016393
+Spring,2007,244,"Mean longitude (°, negative = west)",-70.21009504508196
+Spring,2008,226,Mean latitude (°N),40.88542692920354
+Spring,2008,226,"Mean longitude (°, negative = west)",-69.94562992035398
+Spring,2009,288,Mean latitude (°N),40.80127523958333
+Spring,2009,288,"Mean longitude (°, negative = west)",-70.19074939236111
+Spring,2010,284,Mean latitude (°N),40.66948733802817
+Spring,2010,284,"Mean longitude (°, negative = west)",-70.3190884084507
+Spring,2011,260,Mean latitude (°N),40.64390533461538
+Spring,2011,260,"Mean longitude (°, negative = west)",-70.30270668461539
+Spring,2012,276,Mean latitude (°N),40.836765775362316
+Spring,2012,276,"Mean longitude (°, negative = west)",-70.20483211231884
+Spring,2013,288,Mean latitude (°N),40.73913865625
+Spring,2013,288,"Mean longitude (°, negative = west)",-70.135953
+Spring,2014,231,Mean latitude (°N),41.225248
+Spring,2014,231,"Mean longitude (°, negative = west)",-69.69565418181818
+Spring,2015,282,Mean latitude (°N),40.76716035106383
+Spring,2015,282,"Mean longitude (°, negative = west)",-70.1395820212766
+Spring,2016,274,Mean latitude (°N),40.850063164233575
+Spring,2016,274,"Mean longitude (°, negative = west)",-70.10877977737226
+Spring,2018,188,Mean latitude (°N),40.28086825531915
+Spring,2018,188,"Mean longitude (°, negative = west)",-70.69615028723403
+Spring,2019,274,Mean latitude (°N),40.73602841240876
+Spring,2019,274,"Mean longitude (°, negative = west)",-70.12427713138686
+Spring,2021,247,Mean latitude (°N),41.04848531983806
+Spring,2021,247,"Mean longitude (°, negative = west)",-69.84146162753036
+Spring,2022,275,Mean latitude (°N),40.69706425818182
+Spring,2022,275,"Mean longitude (°, negative = west)",-70.20843758545455

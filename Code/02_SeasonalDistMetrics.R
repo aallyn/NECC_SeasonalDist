@@ -5,12 +5,7 @@
 # Libraries ----
 library(here)
 library(tidyverse)
-library(gmRi)
 library(matrixStats)
-library(patchwork)
-library(broom)
-library(rmarkdown)
-library(shiny)
 
 # Load cleaned data ----
 dat <- readRDS(here::here("Data/dat_clean.rds"))
@@ -47,45 +42,30 @@ point_dist <- function(df) {
 
 seasonal_dist <- seasonal_dist |>
   mutate(
-    dist_m = map_dbl(data, possibly(point_dist, NA)),
+    dist_m = map_dbl(data, possibly(point_dist, NA)), # NA when a species was caught in only one season that year
     dist_km = dist_m / 1000
-  ) |>
-  #   filter(!is.na(dist_m)) |>
-  group_by(comname) |>
-  nest() |>
-  mutate(
-    count = map_dbl(data, function(x) {
-      nrow(x)
-    }),
-    season_dist = map(data, function(x) {
-      lm(dist_km ~ year, data = x) |>
-        tidy() |>
-        filter(term == "year")
-    })
-  ) |>
-  unnest(season_dist) %>%
-  mutate(signif = ifelse(p.value <= 0.05, T, F))
+  )
 
 # Save out the seasonal distance difference data for subsequent modeling
+# (one row per species x year x season; dist_m/dist_km repeat across the two seasons of a year)
 seasonal_dist_out <- seasonal_dist |>
   ungroup() |>
-  select(comname, data) |>
-  unnest(cols = c(data)) |>
   unnest(cols = c(data))
 summary(seasonal_dist_out)
 
 # 3 NAs
-t<- seasonal_dist_out |>
+na_rows <- seasonal_dist_out |>
   filter(is.na(dist_m))
-t
+na_rows
 
 # Confirm NAs are due to missing season in that year
-na_check <- t |>
+na_check <- na_rows |>
   select(comname, year) |>
   left_join(seas_cob |> select(comname, year, season), by = c("comname", "year"))
 na_check # Should show only one season per species-year combo
 
 write_rds(seasonal_dist_out, here("Data", "seasonal_dist_withnas.rds"))
+
 
 
 

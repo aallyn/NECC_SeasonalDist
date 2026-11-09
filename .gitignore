@@ -53,3 +53,11 @@ po/*~
 rsconnect/
 
 Results/Fit_Mods/*
+
+# macOS / R graphics device junk
+.DS_Store
+**/.DS_Store
+Rplots.pdf
+
+# Local holding folder for files pending deletion
+_to_delete/
