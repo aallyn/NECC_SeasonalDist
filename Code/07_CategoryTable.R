@@ -1,7 +1,16 @@
+#####
+## Table 1: seasonal redistribution patterns, statistical criteria (with Eq. 2 coefficients), and interpretations
+#####
+
 library(tidyverse)
 library(gmRi)
 library(gt)
 library(gtExtras)
+
+# Model coefficients (Eq. 2) as HTML for the criteria column
+b1 <- "<i>β</i><sub>1</sub>"
+b3 <- "<i>β</i><sub>3</sub>"
+b1b3 <- paste0(b1, " + ", b3)
 
 # Mock data
 ## converge
@@ -28,11 +37,12 @@ data <- converging |>
   rbind(data.frame(trend = "unclear")) |>
   nest() |>
   mutate(stat_crit = case_when(
-    trend == "stable" ~ "95% Bayesian credible intervals (CIs) for both spring and fall rates include zero.",
-    trend == "marching" ~ "CIs for both spring and fall rates exclude zero; CI for the difference in rates (fall – spring) includes zero.",
-    trend == "converging" ~ "CI for the difference in rates (fall - spring) excludes zero, and the difference in rates is negative.",
-    trend == "diverging" ~ "CI for the difference in rates (fall - spring) excludes zero, and the difference in rates is positive.",
-    trend == "unclear" ~ "CI for a single season rate excludes zero, but the difference in seasonal rates includes zero."
+    # Coefficients from Eq. 2: fall rate = b1, spring rate = b1 + b3, fall - spring difference = -b3
+    trend == "stable" ~ paste0("95% Bayesian credible intervals (CIs) for both fall (", b1, ") and spring (", b1b3, ") rates include zero."),
+    trend == "marching" ~ paste0("CIs for both fall (", b1, ") and spring (", b1b3, ") rates exclude zero; CI for the difference in rates (fall – spring; −", b3, ") includes zero."),
+    trend == "converging" ~ paste0("CI for the difference in rates (fall – spring; −", b3, ") excludes zero, and the difference in rates is negative (", b3, " > 0)."),
+    trend == "diverging" ~ paste0("CI for the difference in rates (fall – spring; −", b3, ") excludes zero, and the difference in rates is positive (", b3, " < 0)."),
+    trend == "unclear" ~ paste0("CI for a single season rate (", b1, " or ", b1b3, ") excludes zero, but the CI for the difference in seasonal rates (−", b3, ") includes zero.")
   )) |>
   mutate(interp = case_when(
     trend == "stable" ~ "No directional shift; seasonal centers of latitude remain consistent over time.",
@@ -72,6 +82,7 @@ data |>
         ggplot_image(height = px(200))
     }
   ) |> 
+  fmt_passthrough(columns = stat_crit, escape = FALSE) |> # render the beta notation as HTML
   cols_label(
     trend = "",
     stat_crit = "Statistical criteria",
@@ -92,5 +103,5 @@ data |>
   ) -> table
 
 gtsave(table, here::here("Figures", "statistical_criteria.png"))  
-
+1
 
