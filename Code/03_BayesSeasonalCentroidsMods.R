@@ -17,11 +17,16 @@ dat <- readRDS(here::here("Data/seasonal_dist_withnas.rds")) # Generated in 02_S
 table(dat$year, dat$season)
 
 # Bring over the difference between seasonal median trawl survey day
-delta_year_day <- readRDS(here::here("Data/trawl_yearday_diff.rds")) |>
-    select(year, delta_year_day)
+survey_day <- readRDS(here::here("Data/trawl_yearday_diff.rds")) |>
+    select(year, Fall, Spring) |>
+    pivot_longer(c(Fall, Spring), names_to = "season", values_to = "yday") |>
+    group_by(season) |>
+    mutate(yday_c = as.numeric(scale(yday))) |>   # scaled within season
+    ungroup() |>
+    select(year, season, yday_c)
 
 dat <- dat |>
-    left_join(delta_year_day)
+    left_join(survey_day, by = c("year", "season"))
 
 # Add in SOE species groups
 # species_groupings <- ecodata::species_groupings |>
@@ -65,7 +70,7 @@ dat_mod <- dat_mod |>
     mutate(
         year_fac = factor(year),
         year.cont = (year - mean(year)) / 10, # This converts year (~1970-2023) into a scaled variable where a 1 unit change in the variable represents the shift over 1 decade.
-        delta_year_day = scale(delta_year_day) # This just scales the delta_year_day variable to that everything is on similar scales.
+        yday_c = scale(yday_c) # This just scales the delta_year_day variable to that everything is on similar scales.
     )
 summary(dat_mod)
 t <- dat_mod |> filter(is.na(dist_km))
@@ -84,7 +89,7 @@ priors <- c(
 if (fit_mod) {
     # Compile each model once on one species, then refit to every species with update() (no recompiling)
     base_fit <- brm(
-      avg_lat ~ year.cont * season,
+      avg_lat ~ year.cont * season + season:yday_c,
       data = dat_mod$data[[1]],  # any one dataset is fine
       family = gaussian(),
       prior = priors,
@@ -92,11 +97,12 @@ if (fit_mod) {
       cores = 4,
       iter = 5000,
       warmup = 1000,
-      control = list(adapt_delta = 0.999, max_treedepth = 15)
+      control = list(adapt_delta = 0.999, max_treedepth = 15),
+      seed = 123
     )
 
     base_fit_lon <- brm(
-      avg_lon ~ year.cont * season,
+      avg_lon ~ year.cont * season + season:yday_c,
       data = dat_mod$data[[1]],  # any one dataset is fine
       family = gaussian(),
       prior = priors,
@@ -104,7 +110,8 @@ if (fit_mod) {
       cores = 4,
       iter = 5000,
       warmup = 1000,
-      control = list(adapt_delta = 0.999, max_treedepth = 15)
+      control = list(adapt_delta = 0.999, max_treedepth = 15),
+      seed = 123
     )
 
     dat_mod <- dat_mod |>
