@@ -271,9 +271,73 @@ ts_temp <- ggplot(bottemp_ts, aes(x = year, y = median_bottemp, color = season))
     # Place legend at the bottom and adjust spacing
     theme(legend.position = "bottom", legend.box = "horizontal", legend.spacing.x = unit(0.5, "cm")) 
 
-samp_map_out <- map / ts / ts_temp + plot_layout(ncol = 1, heights = c(2, 1, 1))
-samp_map_out
-ggsave(here::here("Figures/Fig1_SurveyMap_TrawlDayTimeseries.png"), samp_map_out, width = 11, height = 10, units = "in", dpi = 300)
+samp_map_out <- map / ts / ts_temp + plot_layout(ncol = 1, heights = c(2, 1, 1)) # combined-season version, used for the poster below
+
+# Figure 1 (manuscript): one column per season (spring left, fall right), panels A-F.
+# Spring/fall survey days sit on very different scales (~day 100 vs ~day 280), so each season gets its own
+# time series panels (Reviewer 3). Map titles give the number of tows per season (Reviewer 2).
+fig1_cols <- c("Spring" = "#ea4f12", "Fall" = "#00608a")
+
+tows <- dat |>
+    distinct(id, season, lat, lon)
+n_tows <- tows |>
+    count(season, name = "n")
+
+tows_sf <- tows |>
+    st_as_sf(coords = c("lon", "lat"), crs = 4326)
+
+# Western Atlantic locator inset, with the study extent outlined
+na_countries <- ne_countries(scale = "medium", continent = "North America", returnclass = "sf")
+study_box <- st_as_sfc(st_bbox(c(xmin = -76, xmax = -65, ymin = 35, ymax = 44.575), crs = 4326))
+inset_map <- ggplot() +
+    geom_sf(data = na_countries, fill = "grey85", color = "grey40", linewidth = 0.1) +
+    geom_sf(data = study_box, fill = NA, color = "black", linewidth = 0.6) +
+    coord_sf(xlim = c(-100, -45), ylim = c(15, 60), expand = FALSE) +
+    theme_void() +
+    theme(
+        panel.background = element_rect(fill = "white", color = "black", linewidth = 0.4),
+        plot.tag = element_blank()
+    )
+
+make_season_map <- function(s, show_y = TRUE) {
+    n_s <- n_tows$n[n_tows$season == s]
+    ggplot() +
+        geom_sf(data = filter(tows_sf, season == s), color = fig1_cols[[s]], pch = 21, size = 0.4, alpha = 0.25) +
+        geom_sf(data = dividers, color = "black", linewidth = 0.8) +
+        geom_sf(data = northeast_states, fill = "grey90", color = "black", linewidth = 0.2) +
+        geom_sf(data = atlantic_provinces, fill = "grey85", color = "black", linewidth = 0.2) +
+        geom_text(data = epu_label_df, aes(x = X + 0.1, y = Y, label = EPU), size = 4.5, fontface = "bold") +
+        coord_sf(xlim = c(-76, -65), ylim = c(35, 44.575)) +
+        scale_x_continuous(breaks = c(-74, -70, -66)) +
+        labs(x = "Longitude", y = if (show_y) "Latitude" else NULL,
+             title = paste0(s, " (n = ", format(n_s, big.mark = ","), " tows)")) +
+        theme_bw(base_size = 14) +
+        theme(plot.title = element_text(size = 14))
+}
+
+make_season_ts <- function(df, yvar, s, ylab, show_x = FALSE) {
+    ggplot(df, aes(x = year, y = .data[[yvar]])) +
+        geom_line(color = fig1_cols[[s]], linewidth = 0.8) +
+        geom_point(color = fig1_cols[[s]], size = 1.5) +
+        scale_x_continuous(limits = c(1970, 2023), breaks = seq(1970, 2020, by = 10)) +
+        labs(y = ylab, x = if (show_x) "Year" else NULL) +
+        theme_bw(base_size = 14)
+}
+
+bottemp_wide <- bottemp_ts |>
+    pivot_wider(names_from = season, values_from = median_bottemp)
+
+fig1 <- (make_season_map("Spring") + inset_element(inset_map, left = 0.58, bottom = 0.02, right = 0.99, top = 0.36, align_to = "panel")) +
+    make_season_map("Fall", show_y = FALSE) +
+    make_season_ts(delta_year_day, "Spring", "Spring", "Median survey\nday of year") +
+    make_season_ts(delta_year_day, "Fall", "Fall", NULL) +
+    make_season_ts(bottemp_wide, "Spring", "Spring", "Median bottom\ntemp. (°C)", show_x = TRUE) +
+    make_season_ts(bottemp_wide, "Fall", "Fall", NULL, show_x = TRUE) +
+    plot_layout(ncol = 2, heights = c(2.2, 1, 1)) +
+    plot_annotation(tag_levels = list(c("A", "", "B", "C", "D", "E", "F"))) &
+    theme(plot.tag = element_text(face = "bold", size = 16))
+fig1
+ggsave(here::here("Figures/Fig1_SurveyMap_TrawlDayTimeseries.png"), fig1, width = 11, height = 11, units = "in", dpi = 300)
 
 # Poster version (48 x 36 in poster) ----
 # Saved at its printed size, so text prints at true point size. Maps across the top (largest element),

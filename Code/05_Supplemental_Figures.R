@@ -50,7 +50,7 @@ make_species_figure <- function(species) {
     map <- ggplot() +
         geom_sf(data = usa, fill = "gray90", color = "#535353", linewidth = 0.15) +
         geom_sf(data = can, fill = "gray90", color = "#535353", linewidth = 0.15) +
-        coord_sf(xlim = c(-77, -66), ylim = c(35.5, 46.5)) +
+        coord_sf(xlim = c(-76, -65), ylim = c(35, 44.575)) + # survey extent, as in Fig 1 (all species centroids fall south of 44N)
         geom_point(data = x, aes(x = avg_lon, y = avg_lat, color = season)) +
         scale_x_continuous(breaks = c(-76, -72, -68)) +
         scale_color_manual(values = season_cols) +
@@ -84,8 +84,10 @@ make_species_figure <- function(species) {
         plot_layout(widths = c(1.7, 1)) +
         plot_annotation(
             title = str_to_sentence(species),
+            tag_levels = "A", # panel letters (Reviewer 2)
             theme = theme(plot.title = element_text(hjust = 0.5, face = "bold", size = 16))
-        )
+        ) &
+        theme(plot.tag = element_text(face = "bold", size = 14))
 }
 
 # Save one figure per species ----
@@ -106,7 +108,8 @@ for (sp in c("alewife", "black sea bass")) {
             axis.text = element_text(size = 14),
             strip.text = element_text(size = 16),
             plot.title = element_text(size = 20, face = "bold"),
-            legend.text = element_text(size = 16)
+            legend.text = element_text(size = 16),
+            plot.tag = element_blank() # no panel letters on the poster
         )
     # Fewer map ticks so longitude labels don't collide; shorter title so it fits the panel
     fig[[1]] <- fig[[1]] + scale_x_continuous(breaks = c(-74, -68))

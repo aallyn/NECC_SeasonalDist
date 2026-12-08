@@ -141,7 +141,8 @@ nd <- expand.grid(
     delta_year_day = mean(dat_mod$delta_year_day, na.rm = T),
     year = unique(dat_mod$year),
     # functional_group = unique(df$functional_group),
-    comname = unique(dat_mod$comname)
+    comname = unique(dat_mod$comname),
+    stringsAsFactors = FALSE # keep names as character so brms matches groups by name, not factor position
 ) |>
     mutate(
         year.cont = (year - mean(year)) / 10,
@@ -174,7 +175,8 @@ label_df <- nd %>%
 nd2 <- expand.grid(
     delta_year_day = mean(dat_mod$delta_year_day, na.rm = T),
     year = unique(dat_mod$year),
-    functional_group = unique(dat_mod$functional_group)
+    functional_group = unique(dat_mod$functional_group),
+    stringsAsFactors = FALSE # keep names as character so brms matches groups by name, not factor position
 ) %>%
     mutate(
         year.cont = (year - mean(year)) / 10,
@@ -255,6 +257,10 @@ out <- labeled_plot / label_table + plot_layout(heights = c(1, 0.5))
 ggsave(here::here("Figures/FG_temporaltrends_WithLabels.png"), out, width = 11, height = 11, dpi = 300)
 
 # Figure 5: guild trends without species labels (gmRi guild colors, light gray species lines, bold left-aligned panel titles)
+# Number of species per guild for the panel titles (Reviewer 2)
+guild_n_sp <- nd |> ungroup() |> distinct(functional_group, comname) |> dplyr::count(functional_group)
+guild_n_labs <- setNames(paste0(guild_n_sp$functional_group, " (n = ", guild_n_sp$n, ")"), guild_n_sp$functional_group)
+
 no_label_plot <- ggplot(nd, aes(x = year, y = ytilda)) +
     geom_line(aes(group = comname), color = "gray70", alpha = 0.7, show.legend = FALSE) +
     geom_ribbon(data = nd2, aes(x = year, y = ytilda, ymin = .lower, ymax = .upper, fill = functional_group), alpha = 0.3) +
@@ -262,7 +268,7 @@ no_label_plot <- ggplot(nd, aes(x = year, y = ytilda)) +
     scale_fill_manual(name = "Feeding guild", values = guild_cols) +
     scale_color_manual(name = "Feeding guild", values = guild_cols) +
     scale_x_continuous(breaks = seq(1970, 2020, by = 10)) +
-    facet_wrap(~functional_group) +
+    facet_wrap(~functional_group, labeller = as_labeller(guild_n_labs)) +
     labs(y = "Predicted distance between seasonal centroids (km)", x = "") +
     theme_minimal(base_size = 16) +
     theme(
@@ -307,32 +313,49 @@ theme_fig4 <- function() {
         )
 }
 
+# Species whose 95% CI for the trend in seasonal distance excludes zero (from Results/seasonal_dist_coefplot_total.csv);
+# flagged with an asterisk and a heavier trend line (Reviewer 2)
+sig_species <- read_csv(here::here("Results/seasonal_dist_coefplot_total.csv"), show_col_types = FALSE) |>
+    filter(.width == 0.95, pct_lower > 0 | pct_upper < 0) |>
+    pull(species) |>
+    str_to_sentence()
+
 plot_list <- setNames(vector("list", length(fg_levels)), fg_levels)
 n_rows <- numeric(length(fg_levels))
 for (k in seq_along(fg_levels)) {
     fg <- fg_levels[k]
     nd_fg <- nd |>
         filter(functional_group == fg) |>
-        mutate(comname = factor(comname))
+        mutate(
+            sig = comname %in% sig_species,
+            comname = factor(comname),
+            comname = factor(ifelse(sig, paste0(comname, "*"), as.character(comname)),
+                levels = ifelse(levels(comname) %in% sig_species, paste0(levels(comname), "*"), levels(comname)))
+        )
     dat_fg <- dat_mod |>
         filter(functional_group == fg) |>
+        mutate(comname = ifelse(comname %in% sig_species, paste0(comname, "*"), comname)) |>
         mutate(comname = factor(comname, levels = levels(nd_fg$comname)))
     n_rows[k] <- ceiling(nlevels(nd_fg$comname) / ncol_sp)
 
     plot_list[[fg]] <- ggplot(nd_fg, aes(x = year, y = ytilda)) +
         geom_point(data = dat_fg, aes(x = year, y = dist_km), color = guild_cols[[fg]], size = 0.75, na.rm = TRUE) +
         geom_ribbon(aes(ymin = .lower, ymax = .upper), fill = guild_cols[[fg]], alpha = 0.3, na.rm = TRUE) +
-        geom_line(color = guild_cols[[fg]], na.rm = TRUE) +
+        geom_line(aes(linewidth = sig), color = guild_cols[[fg]], na.rm = TRUE, show.legend = FALSE) +
+        scale_linewidth_manual(values = c(`FALSE` = 0.5, `TRUE` = 1.3)) +
         scale_x_continuous(breaks = seq(from = 1970, to = 2023, by = 20)) +
         ylim(c(0, 700)) +
         facet_wrap(~comname, ncol = ncol_sp) +
         labs(x = "", y = "") +
-        ggtitle(fg) +
+        ggtitle(paste0(fg, " (n = ", nlevels(nd_fg$comname), ")")) +
         theme_fig4()
 }
 
-wrap_plots(plot_list, ncol = 1, heights = n_rows + 0.45)
-ggsave(here::here("Figures/Fig4_Species_temporaltrends.png"), width = 20, height = 11, dpi = 300)
+# Shared y-axis title (Reviewer 2)
+fig4_ylab <- wrap_elements(full = grid::textGrob("Distance between seasonal centroids (km)", rot = 90, gp = grid::gpar(fontsize = 16)))
+fig4 <- (fig4_ylab | wrap_plots(plot_list, ncol = 1, heights = n_rows + 0.45)) + plot_layout(widths = c(0.025, 1))
+fig4
+ggsave(here::here("Figures/Fig4_Species_temporaltrends.png"), fig4, width = 20, height = 11, dpi = 300)
 
 
 # Species-level slopes for Figure 3 ----

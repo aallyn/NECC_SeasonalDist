@@ -1,43 +1,43 @@
 Feeding Guild,Species,Fall mean (LCI - UCI),Spring mean (LCI - UCI),Fall - Spring Difference (LCI - UCI),Shift Pattern,Mechanism
-Benthivore,american plaice,-0.07 (-0.12 - -0.02),-0.09 (-0.13 - -0.04),0.02 (-0.05 - 0.08),Marching,Both moving
-Benthivore,atlantic hagfish,-0.09 (-0.29 - 0.10),0.71 (0.52 - 0.91),-0.81 (-1.09 - -0.53),Converging,Spring moving only
-Benthivore,black sea bass,0.37 (0.21 - 0.53),0.40 (0.24 - 0.56),-0.03 (-0.26 - 0.19),Marching,Both moving
-Benthivore,fawn cusk-eel,-0.09 (-0.26 - 0.09),0.02 (-0.17 - 0.20),-0.10 (-0.36 - 0.15),Stable,Neither moving
-Benthivore,fourbeard rockling,0.20 (0.10 - 0.30),0.29 (0.19 - 0.40),-0.09 (-0.24 - 0.05),Marching,Both moving
-Benthivore,gulf stream flounder,-0.12 (-0.26 - 0.02),-0.10 (-0.24 - 0.04),-0.02 (-0.22 - 0.18),Stable,Neither moving
-Benthivore,haddock,0.02 (-0.07 - 0.11),-0.01 (-0.10 - 0.09),0.03 (-0.10 - 0.16),Stable,Neither moving
-Benthivore,little skate,-0.17 (-0.30 - -0.05),-0.16 (-0.29 - -0.04),-0.01 (-0.19 - 0.16),Marching,Both moving
-Benthivore,longhorn sculpin,-0.05 (-0.15 - 0.06),-0.11 (-0.21 - -0.00),0.06 (-0.09 - 0.21),Unclear,Spring moving only
-Benthivore,northern searobin,0.14 (-0.04 - 0.32),0.05 (-0.14 - 0.24),0.09 (-0.17 - 0.36),Stable,Neither moving
-Benthivore,ocean pout,0.30 (0.19 - 0.42),0.16 (0.04 - 0.28),0.14 (-0.03 - 0.31),Marching,Both moving
-Benthivore,scup,0.06 (-0.13 - 0.26),0.36 (0.16 - 0.56),-0.30 (-0.57 - -0.01),Converging,Spring moving only
-Benthivore,smooth skate,0.02 (-0.05 - 0.10),0.12 (0.04 - 0.19),-0.09 (-0.20 - 0.01),Unclear,Spring moving only
-Benthivore,windowpane flounder,-0.06 (-0.21 - 0.09),0.08 (-0.07 - 0.23),-0.14 (-0.35 - 0.07),Stable,Neither moving
-Benthivore,winter flounder,0.10 (0.02 - 0.19),0.07 (-0.02 - 0.16),0.03 (-0.09 - 0.15),Unclear,Fall moving only
-Benthivore,witch flounder,0.09 (0.02 - 0.16),0.04 (-0.04 - 0.11),0.06 (-0.05 - 0.16),Unclear,Fall moving only
-Benthivore,yellowtail flounder,0.26 (0.08 - 0.44),0.40 (0.21 - 0.58),-0.14 (-0.40 - 0.12),Marching,Both moving
-Piscivore,acadian redfish,-0.00 (-0.08 - 0.08),-0.02 (-0.10 - 0.07),0.02 (-0.10 - 0.14),Stable,Neither moving
-Piscivore,atlantic cod,0.03 (-0.06 - 0.13),0.03 (-0.06 - 0.13),-0.00 (-0.14 - 0.13),Stable,Neither moving
-Piscivore,cusk,0.14 (0.06 - 0.23),0.21 (0.12 - 0.30),-0.07 (-0.20 - 0.05),Marching,Both moving
-Piscivore,fourspot flounder,0.17 (0.08 - 0.26),0.18 (0.09 - 0.27),-0.01 (-0.13 - 0.11),Marching,Both moving
-Piscivore,goosefish,0.09 (-0.01 - 0.19),0.25 (0.15 - 0.36),-0.16 (-0.31 - -0.01),Converging,Spring moving only
-Piscivore,longfin squid,0.09 (-0.03 - 0.21),-0.04 (-0.16 - 0.09),0.13 (-0.05 - 0.30),Stable,Neither moving
-Piscivore,northern shortfin squid,-0.53 (-0.78 - -0.28),0.16 (-0.10 - 0.42),-0.69 (-1.05 - -0.33),Converging,Fall moving only
-Piscivore,offshore hake,-0.44 (-0.66 - -0.23),-0.42 (-0.64 - -0.20),-0.02 (-0.33 - 0.29),Marching,Both moving
-Piscivore,pollock,0.05 (-0.09 - 0.19),-0.09 (-0.24 - 0.06),0.14 (-0.06 - 0.34),Stable,Neither moving
-Piscivore,red hake,0.19 (0.10 - 0.28),0.53 (0.43 - 0.62),-0.34 (-0.47 - -0.21),Converging,Both moving
-Piscivore,sea raven,0.11 (0.03 - 0.19),0.18 (0.09 - 0.26),-0.07 (-0.19 - 0.05),Marching,Both moving
-Piscivore,silver hake,0.12 (0.01 - 0.23),0.41 (0.30 - 0.53),-0.29 (-0.46 - -0.13),Converging,Both moving
-Piscivore,spiny dogfish,0.10 (-0.07 - 0.28),-0.28 (-0.45 - -0.10),0.38 (0.13 - 0.63),Diverging,Spring moving only
-Piscivore,spotted hake,0.33 (0.21 - 0.44),0.23 (0.11 - 0.35),0.10 (-0.07 - 0.26),Marching,Both moving
-Piscivore,summer flounder,0.29 (0.14 - 0.44),0.17 (0.02 - 0.33),0.12 (-0.10 - 0.33),Marching,Both moving
-Piscivore,thorny skate,0.04 (-0.03 - 0.10),0.04 (-0.03 - 0.11),0.00 (-0.09 - 0.10),Stable,Neither moving
-Piscivore,white hake,0.05 (-0.00 - 0.10),0.15 (0.09 - 0.20),-0.10 (-0.17 - -0.02),Converging,Spring moving only
-Piscivore,winter skate,-0.03 (-0.10 - 0.04),-0.04 (-0.11 - 0.03),0.01 (-0.09 - 0.11),Stable,Neither moving
-Planktivore,alewife,0.01 (-0.12 - 0.13),0.52 (0.39 - 0.65),-0.51 (-0.69 - -0.33),Converging,Spring moving only
-Planktivore,american shad,0.15 (-0.03 - 0.34),0.51 (0.32 - 0.69),-0.35 (-0.61 - -0.10),Converging,Spring moving only
-Planktivore,atlantic herring,0.11 (-0.06 - 0.28),0.09 (-0.08 - 0.27),0.02 (-0.22 - 0.26),Stable,Neither moving
-Planktivore,atlantic mackerel,0.23 (0.01 - 0.45),0.31 (0.09 - 0.54),-0.08 (-0.40 - 0.24),Marching,Both moving
-Planktivore,blackbelly rosefish,0.85 (0.61 - 1.10),0.91 (0.65 - 1.16),-0.05 (-0.41 - 0.31),Marching,Both moving
-Planktivore,butterfish,0.12 (-0.09 - 0.32),0.24 (0.03 - 0.45),-0.12 (-0.42 - 0.16),Unclear,Spring moving only
-Planktivore,lanternfish,-0.06 (-0.42 - 0.30),-0.15 (-0.51 - 0.20),0.09 (-0.42 - 0.59),Stable,Neither moving
+Benthivore,american plaice,-0.07 (-0.12 - -0.02),-0.07 (-0.12 - -0.02),0.00 (-0.07 - 0.07),Marching,Both moving
+Benthivore,atlantic hagfish,-0.11 (-0.31 - 0.09),0.69 (0.48 - 0.90),-0.81 (-1.10 - -0.51),Converging,Spring moving only
+Benthivore,black sea bass,0.44 (0.29 - 0.60),0.37 (0.21 - 0.53),0.07 (-0.16 - 0.29),Marching,Both moving
+Benthivore,fawn cusk-eel,-0.10 (-0.28 - 0.08),0.05 (-0.14 - 0.24),-0.15 (-0.41 - 0.11),Stable,Neither moving
+Benthivore,fourbeard rockling,0.22 (0.12 - 0.32),0.31 (0.21 - 0.41),-0.09 (-0.24 - 0.06),Marching,Both moving
+Benthivore,gulf stream flounder,-0.12 (-0.26 - 0.02),-0.10 (-0.25 - 0.05),-0.02 (-0.23 - 0.19),Stable,Neither moving
+Benthivore,haddock,-0.00 (-0.09 - 0.09),0.03 (-0.06 - 0.13),-0.03 (-0.16 - 0.09),Stable,Neither moving
+Benthivore,little skate,-0.15 (-0.28 - -0.03),-0.18 (-0.31 - -0.05),0.03 (-0.15 - 0.21),Marching,Both moving
+Benthivore,longhorn sculpin,-0.05 (-0.16 - 0.06),-0.12 (-0.23 - -0.01),0.07 (-0.09 - 0.23),Unclear,Spring moving only
+Benthivore,northern searobin,0.22 (0.05 - 0.40),-0.00 (-0.18 - 0.18),0.22 (-0.03 - 0.48),Unclear,Fall moving only
+Benthivore,ocean pout,0.29 (0.17 - 0.41),0.18 (0.05 - 0.30),0.11 (-0.06 - 0.28),Marching,Both moving
+Benthivore,scup,0.10 (-0.10 - 0.31),0.34 (0.13 - 0.56),-0.24 (-0.53 - 0.05),Unclear,Spring moving only
+Benthivore,smooth skate,0.04 (-0.03 - 0.11),0.14 (0.07 - 0.22),-0.10 (-0.21 - -0.00),Converging,Spring moving only
+Benthivore,windowpane flounder,-0.09 (-0.24 - 0.05),0.13 (-0.02 - 0.28),-0.22 (-0.43 - -0.01),Stable,Neither moving
+Benthivore,winter flounder,0.12 (0.04 - 0.21),0.07 (-0.02 - 0.16),0.05 (-0.07 - 0.17),Unclear,Fall moving only
+Benthivore,witch flounder,0.09 (0.01 - 0.16),0.05 (-0.02 - 0.13),0.03 (-0.07 - 0.14),Unclear,Fall moving only
+Benthivore,yellowtail flounder,0.20 (0.03 - 0.38),0.46 (0.27 - 0.64),-0.26 (-0.51 - -0.00),Converging,Both moving
+Piscivore,acadian redfish,0.01 (-0.08 - 0.09),-0.03 (-0.12 - 0.07),0.03 (-0.09 - 0.16),Stable,Neither moving
+Piscivore,atlantic cod,0.03 (-0.07 - 0.13),0.02 (-0.08 - 0.13),0.01 (-0.13 - 0.15),Stable,Neither moving
+Piscivore,cusk,0.16 (0.07 - 0.25),0.22 (0.13 - 0.31),-0.06 (-0.19 - 0.07),Marching,Both moving
+Piscivore,fourspot flounder,0.16 (0.07 - 0.25),0.19 (0.10 - 0.29),-0.03 (-0.16 - 0.09),Marching,Both moving
+Piscivore,goosefish,0.08 (-0.02 - 0.19),0.26 (0.15 - 0.37),-0.17 (-0.33 - -0.02),Converging,Spring moving only
+Piscivore,longfin squid,0.07 (-0.04 - 0.18),-0.12 (-0.24 - -0.01),0.20 (0.04 - 0.35),Diverging,Spring moving only
+Piscivore,northern shortfin squid,-0.55 (-0.80 - -0.30),0.08 (-0.19 - 0.35),-0.63 (-0.99 - -0.25),Converging,Fall moving only
+Piscivore,offshore hake,-0.43 (-0.65 - -0.20),-0.38 (-0.61 - -0.15),-0.05 (-0.37 - 0.28),Marching,Both moving
+Piscivore,pollock,0.03 (-0.12 - 0.18),-0.12 (-0.27 - 0.04),0.14 (-0.07 - 0.35),Stable,Neither moving
+Piscivore,red hake,0.19 (0.10 - 0.29),0.56 (0.46 - 0.65),-0.36 (-0.50 - -0.23),Converging,Both moving
+Piscivore,sea raven,0.11 (0.02 - 0.20),0.18 (0.09 - 0.27),-0.07 (-0.20 - 0.06),Marching,Both moving
+Piscivore,silver hake,0.11 (0.00 - 0.22),0.36 (0.25 - 0.48),-0.25 (-0.41 - -0.09),Converging,Both moving
+Piscivore,spiny dogfish,0.11 (-0.06 - 0.28),-0.35 (-0.53 - -0.17),0.46 (0.22 - 0.70),Diverging,Spring moving only
+Piscivore,spotted hake,0.35 (0.23 - 0.46),0.19 (0.07 - 0.31),0.16 (-0.00 - 0.32),Marching,Both moving
+Piscivore,summer flounder,0.29 (0.13 - 0.44),0.15 (-0.01 - 0.30),0.14 (-0.08 - 0.36),Unclear,Fall moving only
+Piscivore,thorny skate,0.05 (-0.03 - 0.12),0.04 (-0.03 - 0.12),0.00 (-0.10 - 0.10),Stable,Neither moving
+Piscivore,white hake,0.06 (0.00 - 0.11),0.16 (0.10 - 0.21),-0.10 (-0.17 - -0.02),Converging,Both moving
+Piscivore,winter skate,-0.03 (-0.10 - 0.05),-0.03 (-0.11 - 0.05),0.00 (-0.11 - 0.11),Stable,Neither moving
+Planktivore,alewife,-0.02 (-0.15 - 0.11),0.53 (0.39 - 0.66),-0.55 (-0.74 - -0.37),Converging,Spring moving only
+Planktivore,american shad,0.11 (-0.07 - 0.29),0.57 (0.37 - 0.76),-0.46 (-0.72 - -0.19),Converging,Spring moving only
+Planktivore,atlantic herring,0.14 (-0.03 - 0.31),0.03 (-0.15 - 0.21),0.11 (-0.13 - 0.36),Stable,Neither moving
+Planktivore,atlantic mackerel,0.24 (0.01 - 0.46),0.26 (0.02 - 0.50),-0.02 (-0.35 - 0.31),Marching,Both moving
+Planktivore,blackbelly rosefish,0.83 (0.58 - 1.09),0.88 (0.61 - 1.15),-0.05 (-0.41 - 0.32),Marching,Both moving
+Planktivore,butterfish,0.13 (-0.09 - 0.34),0.21 (-0.01 - 0.43),-0.08 (-0.39 - 0.22),Stable,Neither moving
+Planktivore,lanternfish,-0.03 (-0.40 - 0.33),-0.18 (-0.55 - 0.20),0.15 (-0.38 - 0.67),Stable,Neither moving

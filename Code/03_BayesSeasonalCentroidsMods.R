@@ -455,10 +455,16 @@ label_data$label_y <- ifelse(label_data$comname == "alewife",
                               0.59)   # black sea bass y position
 
 
+# Sample sizes for Figure 2 (Reviewer 2): species per redistribution pattern (facet labels) and per feeding guild (legend)
+pattern_n <- dat_plot |> ungroup() |> dplyr::count(shift_pattern)
+pattern_labs <- setNames(paste0(pattern_n$shift_pattern, " (n = ", pattern_n$n, ")"), pattern_n$shift_pattern)
+guild_n <- dat_plot |> ungroup() |> dplyr::count(`Feeding Guild`)
+guild_labs <- setNames(paste0(guild_n$`Feeding Guild`, " (n = ", guild_n$n, ")"), guild_n$`Feeding Guild`)
+
 out<- ggplot(dat_plot, aes(x = fall_mean, y = spring_mean, color = Mechanism, shape = `Feeding Guild`, alpha = alpha_highlight)) +
     geom_hline(yintercept = 0, linetype = "dashed", color = "gray") +
     geom_vline(xintercept = 0, linetype = "dashed", color = "gray") +
-    geom_abline(slope = 1, intercept = 0, linetype = "dotted", color = "black") +
+    geom_abline(slope = 1, intercept = 0, linetype = "solid", color = "black", linewidth = 0.4) +
     geom_errorbar(aes(ymin = spring_lower, ymax = spring_upper)) +
     geom_errorbarh(aes(xmin = fall_lower, xmax = fall_upper)) +
     geom_point(data = subset(dat_plot, comname %in% c("alewife", "black sea bass")),
@@ -475,16 +481,17 @@ out<- ggplot(dat_plot, aes(x = fall_mean, y = spring_mean, color = Mechanism, sh
         force_pull = 0,
         show.legend = FALSE
     ) +
-    facet_wrap(~shift_pattern, nrow = 2) +
+    facet_wrap(~shift_pattern, nrow = 2, labeller = as_labeller(pattern_labs)) +
     coord_equal() +
     labs(
         x = "Fall trend (°latitude/decade)",
         y = "Spring trend (°latitude/decade)"
     ) +
-    scale_shape_manual(values = c("Benthivore" = 21, "Piscivore" = 22, "Planktivore" = 24)) +
+    scale_shape_manual(values = c("Benthivore" = 21, "Piscivore" = 22, "Planktivore" = 24), labels = guild_labs) +
     scale_alpha_identity() +
     scale_color_manual(values = mech_cols) +
-    theme_seasonal()
+    theme_seasonal() +
+    theme(panel.grid.major = element_blank()) # no gridlines (Reviewer 2)
 out
 ggsave(here::here("Figures/Fig2_SpeciesSeasonalTrends_CaseStudies.jpg"), out, width = 11, height = 8, dpi = 300)
 

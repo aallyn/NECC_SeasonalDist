@@ -1,0 +1,27 @@
+TABLE S1 Sensitivity of feeding-guild trends to the assignment of blackbelly rosefish.,,,,,,
+,,,,,,
+Scenario ,Functional Grouping,CI Width,Pct_change,Pct_change_lower_CI,Pct_change_upper_CI,P_decline
+baseline,benthivore,0.75,-2.61,-5.74,0.158,0.855
+baseline,piscivore,0.75,-0.92,-3.76,1.513,0.673
+baseline,planktivore,0.75,-5.98,-11.37,-0.648,0.923
+baseline,benthivore,0.95,-2.61,-8.05,1.956,0.855
+baseline,piscivore,0.95,-0.92,-5.84,3.525,0.673
+baseline,planktivore,0.95,-5.98,-14.78,1.354,0.923
+rosefish_dropped,benthivore,0.75,-2.23,-5.48,0.220,0.838
+rosefish_dropped,piscivore,0.75,-0.76,-3.59,1.458,0.661
+rosefish_dropped,planktivore,0.75,-4.73,-10.62,-0.001,0.875
+rosefish_dropped,benthivore,0.95,-2.23,-7.80,1.814,0.838
+rosefish_dropped,piscivore,0.95,-0.76,-5.73,3.569,0.661
+rosefish_dropped,planktivore,0.95,-4.73,-14.39,1.769,0.875
+rosefish_piscivore,benthivore,0.75,-2.30,-5.64,0.225,0.838
+rosefish_piscivore,piscivore,0.75,-1.21,-4.02,0.989,0.729
+rosefish_piscivore,planktivore,0.75,-4.60,-10.53,0.008,0.873
+rosefish_piscivore,benthivore,0.95,-2.30,-7.88,1.920,0.838
+rosefish_piscivore,piscivore,0.95,-1.21,-6.00,2.935,0.729
+rosefish_piscivore,planktivore,0.95,-4.60,-14.24,1.990,0.873
+rosefish_benthivore,benthivore,0.75,-2.84,-6.07,-0.035,0.882
+rosefish_benthivore,piscivore,0.75,-0.85,-3.69,1.558,0.666
+rosefish_benthivore,planktivore,0.75,-4.95,-10.67,-0.143,0.892
+rosefish_benthivore,benthivore,0.95,-2.84,-8.18,1.446,0.882
+rosefish_benthivore,piscivore,0.95,-0.85,-5.82,3.648,0.666
+rosefish_benthivore,planktivore,0.95,-4.95,-14.55,1.729,0.892
