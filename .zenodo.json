@@ -1,0 +1,19 @@
+{
+  "title": "NECC_SeasonalDist: code and data for 'Intra-annual distribution dynamics of marine species: seasonal asymmetry in a rapidly warming shelf ecosystem'",
+  "upload_type": "software",
+  "description": "R code and intermediate data products supporting Allyn, DiFiore, Lovas, Hermann, Furey & Mills, 'Intra-annual distribution dynamics of marine species: seasonal asymmetry in a rapidly warming shelf ecosystem' (Marine Ecology Progress Series). Using NOAA NEFSC spring and fall bottom trawl survey data (1970–2023), the analysis estimates biomass-weighted seasonal centers of latitude and longitude for 42 species in the Northeast U.S. Shelf Large Marine Ecosystem, classifies species' seasonal redistribution patterns with species-level Bayesian models, and models trends in the distance between spring and fall centroids with a hierarchical Bayesian model by feeding guild.",
+  "creators": [
+    {"name": "Allyn, Andrew J.", "affiliation": "Gulf of Maine Research Institute"},
+    {"name": "DiFiore, Bartholomew P.", "affiliation": "Gulf of Maine Research Institute; Massachusetts Division of Marine Fisheries"},
+    {"name": "Lovas, Carly S.", "affiliation": "Gulf of Maine Research Institute"},
+    {"name": "Hermann, Nathan T.", "affiliation": "University of New Hampshire"},
+    {"name": "Furey, Nathan B.", "affiliation": "University of New Hampshire"},
+    {"name": "Mills, Katherine E.", "affiliation": "Gulf of Maine Research Institute"}
+  ],
+  "keywords": ["species redistribution", "seasonality", "center of gravity", "Northeast U.S. Shelf", "feeding guilds", "bottom trawl survey", "Bayesian hierarchical model", "brms"],
+  "license": "gpl-3.0-or-later",
+  "access_right": "open",
+  "language": "eng",
+  "grants": [{"id": "10.13039/100000001::2023536"}],
+  "notes": "Fitted model objects (~230 MB) are not included; they can be re-created with scripts 03, 04 and 08 (see README)."
+}

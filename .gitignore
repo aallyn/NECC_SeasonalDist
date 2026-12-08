@@ -61,3 +61,6 @@ Rplots.pdf
 
 # Local holding folder for files pending deletion
 _to_delete/
+
+# NEFSC survey data extracts (not redistributed; request from NOAA NEFSC)
+Data/survdat_lw.rds

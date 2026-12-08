@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the associated article and this software archive."
+title: "NECC_SeasonalDist: code and data for 'Intra-annual distribution dynamics of marine species: seasonal asymmetry in a rapidly warming shelf ecosystem'"
+type: software
+authors:
+  - family-names: Allyn
+    given-names: Andrew J.
+    affiliation: Gulf of Maine Research Institute
+  - family-names: DiFiore
+    given-names: Bartholomew P.
+    affiliation: Gulf of Maine Research Institute
+  - family-names: Lovas
+    given-names: Carly S.
+    affiliation: Gulf of Maine Research Institute
+  - family-names: Hermann
+    given-names: Nathan T.
+    affiliation: University of New Hampshire
+  - family-names: Furey
+    given-names: Nathan B.
+    affiliation: University of New Hampshire
+  - family-names: Mills
+    given-names: Katherine E.
+    affiliation: Gulf of Maine Research Institute
+repository-code: "https://github.com/aallyn/NECC_SeasonalDist"
+license: GPL-3.0-or-later
+keywords:
+  - species redistribution
+  - seasonality
+  - Northeast U.S. Shelf
+  - feeding guilds
+  - Bayesian hierarchical model
+preferred-citation:
+  type: article
+  title: "Intra-annual distribution dynamics of marine species: seasonal asymmetry in a rapidly warming shelf ecosystem"
+  authors:
+    - family-names: Allyn
+      given-names: Andrew J.
+    - family-names: DiFiore
+      given-names: Bartholomew P.
+    - family-names: Lovas
+      given-names: Carly S.
+    - family-names: Hermann
+      given-names: Nathan T.
+    - family-names: Furey
+      given-names: Nathan B.
+    - family-names: Mills
+      given-names: Katherine E.
+  journal: "Marine Ecology Progress Series"
+  status: in-press
